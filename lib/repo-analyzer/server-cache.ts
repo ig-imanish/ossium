@@ -118,6 +118,13 @@ export const metadataCache = new LRUCache<{
 /** Repo tree cache - 5 min TTL, max 100 repos */
 export const treeCache = new LRUCache<unknown>(100, 5 * 60 * 1000);
 
+/** Important files seen in each repo's tree - 5 min TTL, max 100 repos */
+export const importantPathsCache = new LRUCache<{
+  existing: string[];
+  /** False when GitHub truncated the tree, so other files may exist too. */
+  complete: boolean;
+}>(100, 5 * 60 * 1000);
+
 /** Branches cache - 10 min TTL, max 200 repos */
 export const branchesCache = new LRUCache<unknown>(200, 10 * 60 * 1000);
 
