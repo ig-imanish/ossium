@@ -61,6 +61,33 @@ export const payments = pgTable('payments', {
   updatedAt: timestamp('updated_at').defaultNow(),
 });
 
+export const featuredProjectBooking = pgTable('featured_project_booking', {
+  id: text('id').primaryKey(),
+  source: text('source').notNull(), // open-source | closed-source
+  tier: text('tier').notNull(), // oss_top | oss_second | closed_source
+  slotKey: text('slot_key').notNull(),
+  status: text('status').notNull(), // checkout_pending | payment_processing | active | checkout_failed
+  projectName: text('project_name').notNull(),
+  category: text('category').notNull(),
+  projectUrl: text('project_url').notNull(),
+  description: text('description').notNull(),
+  logoUrl: text('logo_url'),
+  contactName: text('contact_name').notNull(),
+  contactEmail: text('contact_email').notNull(),
+  amount: integer('amount').notNull(), // USD cents; one-time 30-day listing
+  currency: text('currency').notNull().default('USD'),
+  dodoCheckoutSessionId: text('dodo_checkout_session_id').unique(),
+  dodoPaymentId: text('dodo_payment_id').unique(),
+  createdAt: timestamp('created_at').notNull().defaultNow(),
+  updatedAt: timestamp('updated_at').notNull().defaultNow(),
+  expiresAt: timestamp('expires_at').notNull(),
+}, (table) => ({
+  tierStatusExpiryIdx: index('featured_project_booking_tier_status_expiry_idx')
+    .on(table.tier, table.status, table.expiresAt),
+  statusExpiryIdx: index('featured_project_booking_status_expiry_idx')
+    .on(table.status, table.expiresAt),
+}));
+
 export const subscriptions = pgTable('subscriptions', {
   id: text('id').primaryKey(),
   userId: text('user_id').notNull().references(() => user.id),
@@ -973,6 +1000,7 @@ export const schema = {
   gsocProject,
   adminAuditLog,
   payments,
+  featuredProjectBooking,
   subscriptions,
   issueWatchRule,
   issueAlert,

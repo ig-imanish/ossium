@@ -52,6 +52,16 @@ pnpm start
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
 
+## Contributors ♥️ Thanks
+
+We extend our gratitude to all our numerous contributors.
+
+<br/>
+
+<a href="https://github.com/ig-imanish/ossium/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=ig-imanish/ossium&max=400&columns=20" />
+</a>
+
 ## License
 
-MIT © 2026 Ossium. See [LICENSE](LICENSE). Third-party notices and asset review status are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Licensed under the MIT License, Copyright © 2026-present Ossium

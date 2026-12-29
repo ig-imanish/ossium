@@ -1,5 +1,6 @@
 import CtaCard from "@/components/landing/CtaCard";
 import FAQ from "@/components/landing/FAQ";
+import FeaturedProjects from "@/components/landing/FeaturedProjects";
 import Features from "@/components/landing/Features";
 import Footer from "@/components/landing/Footer";
 import Hero from "@/components/landing/Hero";
@@ -89,6 +90,7 @@ export default function Home() {
       />
       <Navbar />
       <Hero />
+      <FeaturedProjects />
       <Features />
       <Testimonials />
       <OpenSource />

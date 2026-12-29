@@ -3,41 +3,6 @@
   "dialect": "postgresql",
   "entries": [
     {
-      "idx": 0,
-      "version": "7",
-      "when": 1751963470948,
-      "tag": "0000_natural_ender_wiggin",
-      "breakpoints": true
-    },
-    {
-      "idx": 1,
-      "version": "7",
-      "when": 1764832712224,
-      "tag": "0001_dapper_rictor",
-      "breakpoints": true
-    },
-    {
-      "idx": 2,
-      "version": "7",
-      "when": 1764911268229,
-      "tag": "0002_watery_loki",
-      "breakpoints": true
-    },
-    {
-      "idx": 3,
-      "version": "7",
-      "when": 1764912048140,
-      "tag": "0003_dazzling_mantis",
-      "breakpoints": true
-    },
-    {
-      "idx": 4,
-      "version": "7",
-      "when": 1765195705622,
-      "tag": "0004_clammy_blink",
-      "breakpoints": true
-    },
-    {
       "idx": 5,
       "version": "7",
       "when": 1765378164027,
@@ -189,6 +154,13 @@
       "version": "7",
       "when": 1795589755238,
       "tag": "0026_remove_calendar_and_ads",
+      "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "7",
+      "when": 1798521813471,
+      "tag": "0027_featured_project_booking",
       "breakpoints": true
     }
   ]
