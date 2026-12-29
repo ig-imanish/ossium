@@ -241,7 +241,7 @@ export async function POST(request: NextRequest) {
 
     let normalizedProjectUrl: string;
     let logoUrl: string | null = null;
-    let finalDescription = description;
+    const finalDescription = description;
 
     if (tierConfig.source === "open-source") {
       const repo = parseGitHubRepository(projectUrlRaw);
