@@ -39,6 +39,11 @@ export async function GET(request: NextRequest) {
 
         const isAdminLookup = !!(githubUsername || targetUserId || targetEmail);
 
+        // Admins only, checked before the cache: lookup entries are shared by every caller.
+        if (isAdminLookup && (!session.user.email || !isAdmin(session.user.email))) {
+            return NextResponse.json({ error: 'Forbidden: Only admins can lookup users' }, { status: 403 });
+        }
+
         // Generate cache key (support lookups by id/email too)
         let cacheKey: string;
         if (githubUsername) {
@@ -64,10 +69,6 @@ export async function GET(request: NextRequest) {
 
         // Admin lookup for any user by githubUsername, userId, or email
         if (isAdminLookup) {
-            if (!session.user.email || !isAdmin(session.user.email)) {
-                return NextResponse.json({ error: 'Forbidden: Only admins can lookup users' }, { status: 403 });
-            }
-
             let whereClause;
             if (githubUsername) {
                 whereClause = eq(user.githubUsername, githubUsername);
