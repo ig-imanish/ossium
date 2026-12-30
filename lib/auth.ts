@@ -150,7 +150,7 @@ export const auth = betterAuth({
       name: "better-auth.session_token",
       options: {
         httpOnly: true,
-        sameSite: isProd ? 'none' : 'lax',
+        sameSite: 'lax',
         secure: isProd,
         path: '/',
       },
