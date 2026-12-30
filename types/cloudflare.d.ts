@@ -7,6 +7,7 @@ interface CloudflareEnv {
   JOBS: import('@cloudflare/workers-types').Workflow<import('../lib/cron/workflow').JobPayload>;
   APP_ENV: 'local' | 'preview' | 'production';
   CRON_SECRET: string;
+  SENTRY_DSN?: string;
 }
 
 declare module 'cloudflare:workers' {

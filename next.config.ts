@@ -1,3 +1,4 @@
+import { withSentryConfig } from "@sentry/nextjs/config";
 import type { NextConfig } from "next";
 
 const ONE_YEAR_CACHE = "public, max-age=31536000, immutable";
@@ -263,4 +264,12 @@ const nextConfig: NextConfig = {
 
 };
 
-export default nextConfig;
+export default withSentryConfig(nextConfig, {
+  org: "ossium",
+  project: "ossium",
+  authToken: process.env.SENTRY_AUTH_TOKEN || undefined,
+  // Only print logs for uploading source maps in CI
+  silent: !process.env.CI,
+  // Upload a larger set of source maps for prettier stack traces
+  widenClientFileUpload: true,
+});

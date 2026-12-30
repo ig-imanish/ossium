@@ -1,6 +1,8 @@
 import { defineConfig } from "vite";
 import vinext from "vinext";
 import { cloudflare } from "@cloudflare/vite-plugin";
+import { sentryCloudflareVitePlugin } from "@sentry/cloudflare/vite";
+import { sentryVitePlugin } from "@sentry/bundler-plugins/vite";
 import { kvDataAdapter } from "@vinext/cloudflare/cache/kv-data-adapter";
 import { imagesOptimizer } from "@vinext/cloudflare/images/images-optimizer";
 
@@ -21,6 +23,13 @@ export default defineConfig(({ command }) => {
         name: "rsc",
         childEnvironments: ["ssr"],
       },
+    }),
+    sentryCloudflareVitePlugin(),
+    sentryVitePlugin({
+      org: "ossium",
+      project: "ossium",
+      authToken: process.env.SENTRY_AUTH_TOKEN || undefined,
+      sourcemaps: { delete: true },
     }),
   ],
   };

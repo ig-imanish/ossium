@@ -41,14 +41,18 @@
   ],
   "vars": {
     "APP_ENV": "local",
-    "NEXT_PUBLIC_APP_URL": "http://localhost:3000"
+    "NEXT_PUBLIC_APP_URL": "http://localhost:3000",
+    "SENTRY_DSN": "https://1bcb7e68be5af85b8826e5182ed880f6@o4511722832003072.ingest.us.sentry.io/4512689472667648",
+    "NEXT_PUBLIC_SENTRY_DSN": "https://1bcb7e68be5af85b8826e5182ed880f6@o4511722832003072.ingest.us.sentry.io/4512689472667648"
   },
   "env": {
     "preview": {
       "name": "ossium-preview",
       "vars": {
         "APP_ENV": "preview",
-        "NEXT_PUBLIC_APP_URL": "https://ossium-preview.manish-business-com.workers.dev"
+        "NEXT_PUBLIC_APP_URL": "https://ossium-preview.manish-business-com.workers.dev",
+        "SENTRY_DSN": "https://1bcb7e68be5af85b8826e5182ed880f6@o4511722832003072.ingest.us.sentry.io/4512689472667648",
+        "NEXT_PUBLIC_SENTRY_DSN": "https://1bcb7e68be5af85b8826e5182ed880f6@o4511722832003072.ingest.us.sentry.io/4512689472667648"
       },
       "kv_namespaces": [
         {
@@ -81,7 +85,9 @@
       "name": "ossium",
       "vars": {
         "APP_ENV": "production",
-        "NEXT_PUBLIC_APP_URL": "https://ossium.in"
+        "NEXT_PUBLIC_APP_URL": "https://ossium.in",
+        "SENTRY_DSN": "https://1bcb7e68be5af85b8826e5182ed880f6@o4511722832003072.ingest.us.sentry.io/4512689472667648",
+        "NEXT_PUBLIC_SENTRY_DSN": "https://1bcb7e68be5af85b8826e5182ed880f6@o4511722832003072.ingest.us.sentry.io/4512689472667648"
       },
       "kv_namespaces": [
         {
