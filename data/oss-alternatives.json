@@ -182,6 +182,21 @@
     ]
   },
   {
+    "proprietaryName": "Navicat",
+    "proprietaryUrl": "https://www.navicat.com",
+    "category": "Database Management",
+    "alternatives": [
+      {
+        "name": "Tabularis",
+        "description": "Open-source desktop SQL workspace for MySQL/MariaDB, PostgreSQL, and SQLite (with 30+ more via plugins). Includes SQL notebooks, plugin system, and built-in MCP server for AI agents. Free alternative to TablePlus, DataGrip, and Navicat.",
+        "githubRepo": "TabularisDB/tabularis",
+        "websiteUrl": "https://tabularis.dev",
+        "stars": null,
+        "iconPath": "/icons/oss-alt/tabularis.png"
+      }
+    ]
+  },
+  {
     "proprietaryName": "Notion",
     "proprietaryUrl": "https://www.notion.so/",
     "category": "Notetaking",
@@ -3355,6 +3370,14 @@
         "websiteUrl": "https://libredb.org",
         "stars": null,
         "iconPath": "/icons/oss-alt/libredb-studio.png"
+      },
+      {
+        "name": "Tabularis",
+        "description": "Open-source desktop SQL workspace for MySQL/MariaDB, PostgreSQL, and SQLite (with 30+ more via plugins). Includes SQL notebooks, plugin system, and built-in MCP server for AI agents. Free alternative to TablePlus, DataGrip, and Navicat.",
+        "githubRepo": "TabularisDB/tabularis",
+        "websiteUrl": "https://tabularis.dev",
+        "stars": null,
+        "iconPath": "/icons/oss-alt/tabularis.png"
       }
     ]
   },
@@ -4570,6 +4593,21 @@
         "websiteUrl": "https://www.limesurvey.org/",
         "stars": "LimeSurvey/LimeSurvey",
         "iconPath": "/icons/oss-alt/limesurvey.png"
+      }
+    ]
+  },
+  {
+    "proprietaryName": "TablePlus",
+    "proprietaryUrl": "https://tableplus.com",
+    "category": "Database Management",
+    "alternatives": [
+      {
+        "name": "Tabularis",
+        "description": "Open-source desktop SQL workspace for MySQL/MariaDB, PostgreSQL, and SQLite (with 30+ more via plugins). Includes SQL notebooks, plugin system, and built-in MCP server for AI agents. Free alternative to TablePlus, DataGrip, and Navicat.",
+        "githubRepo": "TabularisDB/tabularis",
+        "websiteUrl": "https://tabularis.dev",
+        "stars": null,
+        "iconPath": "/icons/oss-alt/tabularis.png"
       }
     ]
   },
