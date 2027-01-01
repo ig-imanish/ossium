@@ -35,6 +35,20 @@ function applyRateLimitHeaders(
   return response;
 }
 
+// The session cookie can ride along on requests another site makes, so writes
+// must come from our own pages. Browsers set these headers themselves and a page
+// can't forge them; clients that send neither (curl, webhooks) aren't browsers.
+function isCrossSiteWrite(request: NextRequest): boolean {
+  if (["GET", "HEAD", "OPTIONS"].includes(request.method)) return false;
+
+  const site = request.headers.get("sec-fetch-site");
+  if (site) return site !== "same-origin" && site !== "none";
+
+  const origin = request.headers.get("origin");
+  if (!origin) return false;
+  return !URL.canParse(origin) || new URL(origin).host !== request.headers.get("host");
+}
+
 export async function proxy(request: NextRequest) {
   const ip = getClientIp(request);
   const path = request.nextUrl.pathname;
@@ -53,6 +67,10 @@ export async function proxy(request: NextRequest) {
     path.startsWith("/.well-known/")
   ) {
     return NextResponse.next();
+  }
+
+  if (isCrossSiteWrite(request)) {
+    return NextResponse.json({ error: "Cross-site request blocked" }, { status: 403 });
   }
 
   // Determine rate limit based on path
