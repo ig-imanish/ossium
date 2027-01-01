@@ -106,6 +106,26 @@ export function validatePagination(page: number, perPage: number): {
 }
 
 /**
+ * True when a state-changing request was sent by a page on another site (CSRF).
+ * Browsers name the sender in Sec-Fetch-Site or Origin on these methods.
+ * Webhooks and scripts send neither, and no browser adds its cookies to them.
+ */
+export function isCrossSiteWrite(method: string, headers: Headers): boolean {
+  if (['GET', 'HEAD', 'OPTIONS'].includes(method)) return false;
+
+  const site = headers.get('sec-fetch-site');
+  if (site !== null) return site !== 'same-origin' && site !== 'none';
+
+  const origin = headers.get('origin');
+  if (origin === null) return false;
+  try {
+    return new URL(origin).host !== headers.get('host');
+  } catch {
+    return true; // "null" or malformed
+  }
+}
+
+/**
  * Check if origin is allowed (CORS)
  */
 export function isAllowedOrigin(origin: string | null): boolean {

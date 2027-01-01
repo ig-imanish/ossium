@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { rateLimit } from "@/lib/redis";
+import { isCrossSiteWrite } from "@/lib/security";
 import {
   isMarkdownNegotiablePath,
   prefersMarkdown,
@@ -71,6 +72,14 @@ export async function proxy(request: NextRequest) {
 
   if (isCrossSiteWrite(request)) {
     return NextResponse.json({ error: "Cross-site request blocked" }, { status: 403 });
+  }
+
+  // The session cookie alone does not prove that our own page sent a write
+  if (isCrossSiteWrite(request.method, request.headers)) {
+    return NextResponse.json(
+      { error: "Cross-site request refused" },
+      { status: 403 },
+    );
   }
 
   // Determine rate limit based on path
