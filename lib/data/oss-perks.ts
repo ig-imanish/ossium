@@ -265,6 +265,11 @@ export const OSS_PERK_CATEGORIES: OssPerkCategory[] = [
     "title": "Monitoring & Observability",
     "perks": [
       {
+        "name": "12happy",
+        "url": "https://www.12hpy.com/open-source",
+        "description": "12happy gives eligible open-source projects its Pro plan at no cost for 12 months, renewed each year while the project is active: 20 monitors checked as often as every 60 seconds, up to 3 status pages, and every alert channel except SMS. Visual monitors are not included."
+      },
+      {
         "name": "Datadog",
         "url": "https://www.datadoghq.com/partner/open-source/",
         "description": "Free Datadog accounts for open source projects providing cloud observability and security monitoring. Used by the Apache Software Foundation, Python Software Foundation, ElectronJS, Ruby, and Linux Mint."
